@@ -18,7 +18,7 @@ class GeoIPApp:
         self.ip_entry = ttk.Entry(root, width=40)
         self.ip_entry.pack(pady=5)
 
-        self.search_button = ttk.Button(root, text="Prikaži GeoIP", command=self.fetch_geoip)
+        self.search_button = ttk.Button(root, text="Show GeoIP", command=self.fetch_geoip)
         self.search_button.pack(pady=10)
 
         # Final
@@ -31,7 +31,7 @@ class GeoIPApp:
     def fetch_geoip(self):
         ip = self.ip_entry.get().strip()
         if not ip:
-            messagebox.showwarning("Upozorenje", "Unesite IP adresu.")
+            messagebox.showwarning("Warining", "Enter IP address")
             return
 
         try:
@@ -47,7 +47,7 @@ class GeoIPApp:
                 self.result_text.insert(tk.END, f"{key}: {value}\n")
 
         except Exception as e:
-            messagebox.showerror("Greška", f"Neuspešno dohvatanje podataka: {e}")
+            messagebox.showerror("error", f"Failed to fetch data: {e}")
 
     def background_fetch_loop(self):
         while True:
@@ -56,12 +56,12 @@ class GeoIPApp:
                     response = requests.get(f"http://www.geoplugin.net/json.gp?ip={self.last_ip}")
                     if response.ok:
                         data = response.json()
-                        print(f"\n[Automatsko osvežavanje za {self.last_ip}]")
+                        print(f"\n[Automatic refresh for {self.last_ip}]")
                         for k, v in data.items():
                             print(f"{k}: {v}")
                         print("-" * 40)
                 except Exception as e:
-                    print("Greška u pozadinskoj proveri:", e)
+                    print("error in background process:", e)
             time.sleep(60)
 
     def start_background_thread(self):

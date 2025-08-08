@@ -9,14 +9,14 @@ app = Flask(__name__)
 HTML_TEMPLATE = """
 <!doctype html>
 <title>GeoIP Info</title>
-<h2>Unesi IP adresu</h2>
+<h2>Enter IP</h2>
 <form method="POST">
   <input name="ip" placeholder="npr. 8.8.8.8" required>
-  <input type="submit" value="Prikaži GeoIP">
+  <input type="submit" value="Show GeoIP">
 </form>
 
 {% if data %}
-  <h3>GeoIP Informacije za {{ ip }}</h3>
+  <h3>GeoIP Informations for {{ ip }}</h3>
   <ul>
     {% for key, value in data.items() %}
       <li><strong>{{ key }}</strong>: {{ value }}</li>
@@ -29,7 +29,7 @@ HTML_TEMPLATE = """
 last_ip = None
 
 def fetch_and_print_geoip():
-    """Funkcija koja u petlji svake minute uzima geoip podatke za poslednji IP"""
+    """A function that, in a loop, fetches GeoIP data every minute for the last entered IP address"""
     global last_ip
     while True:
         if last_ip:
@@ -42,9 +42,9 @@ def fetch_and_print_geoip():
                         print(f"{k}: {v}")
                     print("-" * 40)
                 else:
-                    print("Greška prilikom pozivanja API-ja.")
+                    print("API call error")
             except Exception as e:
-                print("Greška:", e)
+                print("Error: ", e)
         time.sleep(60)  # wait 1 min
 
 @app.route("/", methods=["GET", "POST"])
